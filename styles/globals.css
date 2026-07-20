@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base { body { @apply bg-surface font-sans text-body-md text-on-surface; } .drop-cap::first-letter { @apply text-7xl font-bold text-editorial-red mr-3 float-left leading-none font-serif; } }
+@layer components { .label-caps { @apply text-label-caps font-sans font-bold uppercase tracking-widest; } .card-hover { @apply hover:shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.05)] transition-shadow duration-300; } }
+.ticker-wrap { overflow: hidden; white-space: nowrap; }
+.ticker-content { display: inline-block; animation: ticker 30s linear infinite; }
