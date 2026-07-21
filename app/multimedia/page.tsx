@@ -1,4 +1,5 @@
 import { createServerClient } from "@/lib/supabase";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 60;
 export const metadata = { title: "Multimedia | PYME Noticias" };
@@ -53,9 +54,8 @@ export default async function MultimediaPage() {
                   Canal de YouTube
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {videos.map((v) => (
-                    <a
-                      key={v.id}
+                  {videos.map((v, i) => (
+                    <Reveal key={v.id} delay={i*60}><a
                       href={`https://www.youtube.com/watch?v=${v.youtube_id}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -73,7 +73,7 @@ export default async function MultimediaPage() {
                       <span className="absolute bottom-2 left-2 right-2 label-caps text-white bg-black/60 px-2 py-1 line-clamp-1">
                         {v.title}
                       </span>
-                    </a>
+                    </a></Reveal>
                   ))}
                 </div>
               </section>

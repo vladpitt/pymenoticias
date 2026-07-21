@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 60;
 export const metadata = { title: "Especiales | PYME Noticias" };
@@ -36,9 +37,9 @@ export default async function EspecialesPage() {
           </p>
         ) : (
           <>
-            {empresas.map((e) => (
-              <div key={e.id} className="flex flex-col md:flex-row gap-8">
-                <div className="w-full md:w-64 aspect-video bg-surface-container shrink-0">
+            {empresas.map((e, i) => (
+              <Reveal key={e.id} delay={i*100}><div className="flex flex-col md:flex-row gap-8">
+                <div className="img-zoom w-full md:w-64 aspect-video bg-surface-container shrink-0">
                   {e.image_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={e.image_url} alt={e.name} className="w-full h-full object-cover" />
@@ -56,11 +57,11 @@ export default async function EspecialesPage() {
                     Read more »
                   </Link>
                 </div>
-              </div>
+              </div></Reveal>
             ))}
-            {gremios.map((g) => (
-              <div key={g.id} className="flex flex-col md:flex-row gap-8">
-                <div className="w-full md:w-64 aspect-video bg-surface-container shrink-0">
+            {gremios.map((g, i) => (
+              <Reveal key={g.id} delay={i*100}><div className="flex flex-col md:flex-row gap-8">
+                <div className="img-zoom w-full md:w-64 aspect-video bg-surface-container shrink-0">
                   {g.image_url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={g.image_url} alt={g.name} className="w-full h-full object-cover" />
@@ -78,7 +79,7 @@ export default async function EspecialesPage() {
                     Read more »
                   </Link>
                 </div>
-              </div>
+              </div></Reveal>
             ))}
           </>
         )}

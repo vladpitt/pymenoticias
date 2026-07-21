@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 60;
 export const metadata = { title: "Opinión | PYME Noticias" };
@@ -73,8 +74,8 @@ export default async function OpinionPage() {
           <>
             <h2 className="label-caps text-editorial-red mb-8">Columnistas Invitados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid-gutter">
-              {guests.map((c) => (
-                <div key={c.id}>
+              {guests.map((c, i) => (
+                <Reveal key={c.id} delay={i*80}><div>
                   <div className="w-16 h-16 rounded-full bg-surface-container overflow-hidden mb-3">
                     {c.photo_url && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -84,7 +85,7 @@ export default async function OpinionPage() {
                   <h3 className="font-bold">{c.name}</h3>
                   {c.role && <p className="label-caps text-meta-slate">{c.role}</p>}
                   {c.bio && <p className="text-body-md text-on-surface-variant mt-2 line-clamp-3">{c.bio}</p>}
-                </div>
+                </div></Reveal>
               ))}
             </div>
           </>

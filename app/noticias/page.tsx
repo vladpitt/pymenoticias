@@ -3,6 +3,7 @@ import { createServerClient } from "@/lib/supabase";
 import type { Article } from "@/lib/supabase";
 import { CATEGORY_LABELS, categoryLabel } from "@/lib/categories";
 import Sidebar from "@/components/Sidebar";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 60;
 export const metadata = { title: "Noticias | PYME Noticias" };
@@ -106,41 +107,42 @@ export default async function NoticiasPage({ searchParams }: Props) {
               </p>
             ) : (
               <div className="space-y-8">
-                {articles.map((a) => (
-                  <Link
-                    key={a.id}
-                    href={`/articulo/${a.slug}`}
-                    className="group flex flex-col sm:flex-row gap-5 border-b border-outline-variant pb-8"
-                  >
-                    <div className="w-full sm:w-48 aspect-video bg-surface-container shrink-0 overflow-hidden">
-                      {a.image_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={a.image_url}
-                          alt={a.alt_image || a.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-surface-container" />
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="text-headline-md font-serif font-semibold leading-tight mb-2 group-hover:text-editorial-red transition-colors">
-                        {a.title}
-                      </h3>
-                      {a.excerpt && (
-                        <p className="text-body-md text-on-surface-variant line-clamp-2 mb-3">
-                          {a.excerpt}
-                        </p>
-                      )}
-                      <span className="bg-editorial-red text-white label-caps inline-block px-2 py-1 mr-2">
-                        {categoryLabel(a.category)}
-                      </span>
-                      <span className="label-caps text-meta-slate">
-                        {formatDate(a.published_at)}
-                      </span>
-                    </div>
-                  </Link>
+                {articles.map((a, i) => (
+                  <Reveal key={a.id} delay={Math.min(i, 6) * 60}>
+                    <Link
+                      href={`/articulo/${a.slug}`}
+                      className="group flex flex-col sm:flex-row gap-5 border-b border-outline-variant pb-8"
+                    >
+                      <div className="img-zoom w-full sm:w-48 aspect-video bg-surface-container shrink-0">
+                        {a.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={a.image_url}
+                            alt={a.alt_image || a.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-surface-container" />
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="text-headline-md font-serif font-semibold leading-tight mb-2 group-hover:text-editorial-red transition-colors">
+                          {a.title}
+                        </h3>
+                        {a.excerpt && (
+                          <p className="text-body-md text-on-surface-variant line-clamp-2 mb-3">
+                            {a.excerpt}
+                          </p>
+                        )}
+                        <span className="bg-editorial-red text-white label-caps inline-block px-2 py-1 mr-2">
+                          {categoryLabel(a.category)}
+                        </span>
+                        <span className="label-caps text-meta-slate">
+                          {formatDate(a.published_at)}
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
                 ))}
               </div>
             )}

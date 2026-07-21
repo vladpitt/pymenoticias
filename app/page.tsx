@@ -3,6 +3,7 @@ import { createServerClient } from "@/lib/supabase";
 import type { Article } from "@/lib/supabase";
 import HeroCarousel from "@/components/HeroCarousel";
 import Sidebar from "@/components/Sidebar";
+import Reveal from "@/components/Reveal";
 import { categoryLabel } from "@/lib/categories";
 
 export const revalidate = 60;
@@ -53,36 +54,39 @@ export default async function Home() {
               </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid-gutter">
-                {destacadas.map((a: Article) => (
-                  <Link
-                    key={a.id}
-                    href={`/articulo/${a.slug}`}
-                    className="group card-hover block"
-                  >
-                    <div className="aspect-video bg-surface-container mb-3 overflow-hidden">
-                      {a.image_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={a.image_url}
-                          alt={a.alt_image || a.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-surface-container" />
-                      )}
-                    </div>
-                    <span className="bg-editorial-red text-white label-caps inline-block px-2 py-1 mb-2">
-                      {categoryLabel(a.category)}
-                    </span>
-                    <h3 className="font-bold leading-tight group-hover:text-editorial-red transition-colors">
-                      {a.title}
-                    </h3>
-                  </Link>
+                {destacadas.map((a: Article, i: number) => (
+                  <Reveal key={a.id} delay={i * 80}>
+                    <Link
+                      href={`/articulo/${a.slug}`}
+                      className="group card-hover block"
+                    >
+                      <div className="img-zoom aspect-video bg-surface-container mb-3">
+                        {a.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={a.image_url}
+                            alt={a.alt_image || a.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-surface-container" />
+                        )}
+                      </div>
+                      <span className="bg-editorial-red text-white label-caps inline-block px-2 py-1 mb-2">
+                        {categoryLabel(a.category)}
+                      </span>
+                      <h3 className="font-bold leading-tight group-hover:text-editorial-red transition-colors">
+                        {a.title}
+                      </h3>
+                    </Link>
+                  </Reveal>
                 ))}
               </div>
             )}
           </div>
-          <Sidebar />
+          <Reveal delay={150}>
+            <Sidebar />
+          </Reveal>
         </div>
       </main>
     </>

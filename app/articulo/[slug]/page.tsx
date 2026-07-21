@@ -6,6 +6,7 @@ import { categoryLabel } from "@/lib/categories";
 import ShareButtons from "@/components/ShareButtons";
 import CommentForm from "@/components/CommentForm";
 import Sidebar from "@/components/Sidebar";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 60;
 type Props = { params: Promise<{ slug: string }> };
@@ -51,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
     <main className="max-w-content mx-auto px-grid-margin py-section-gap flex flex-col lg:flex-row gap-12">
       <article className="flex-1 max-w-[720px] space-y-8">
         <ShareButtons title={article.title} />
-        <div className="prose-pyme [&_h2]:text-headline-md [&_h2]:font-serif [&_h2]:font-semibold [&_h2]:mt-12 [&_h2]:mb-4 [&_p]:text-body-lg [&_p]:leading-relaxed [&_p]:mb-4 [&_strong]:font-bold whitespace-pre-line">{article.content}</div>
+        <Reveal><div className="prose-pyme [&_h2]:text-headline-md [&_h2]:font-serif [&_h2]:font-semibold [&_h2]:mt-12 [&_h2]:mb-4 [&_p]:text-body-lg [&_p]:leading-relaxed [&_p]:mb-4 [&_strong]:font-bold whitespace-pre-line">{article.content}</div></Reveal>
         {article.cta&&<div className="bg-paper-cream border-l-4 border-editorial-red p-6 my-8"><p className="font-serif text-quote italic">{article.cta}</p></div>}
         {article.faqs&&article.faqs.length>0&&<section className="mt-12"><h2 className="text-headline-md font-serif font-semibold mb-8">Preguntas Frecuentes</h2><div className="space-y-6">{article.faqs.map((f,i)=>(<div key={i} className="border-b border-outline-variant pb-6"><h3 className="font-bold mb-2">{f.question}</h3><p className="text-body-md text-on-surface-variant">{f.answer}</p></div>))}</div></section>}
         {article.sources&&article.sources.length>0&&<p className="text-body-md text-meta-slate mt-8">Fuentes: {article.sources.join(", ")}</p>}
@@ -79,7 +80,7 @@ export default async function ArticlePage({ params }: Props) {
         </section>
       </article>
       <div className="w-full lg:w-80 lg:shrink-0 space-y-8">
-        {related.length>0&&<div className="bg-surface-bright border border-outline-variant p-6"><h3 className="label-caps text-meta-slate mb-6">Noticias Relacionadas</h3><div className="space-y-6">{related.map(r=>(<Link key={r.id} href={`/articulo/${r.slug}`} className="group block"><span className="label-caps text-meta-slate block mb-1">{categoryLabel(r.category)}</span><h4 className="font-bold leading-tight group-hover:text-editorial-red transition-colors">{r.title}</h4></Link>))}</div></div>}
+        {related.length>0&&<div className="bg-surface-bright border border-outline-variant p-6"><h3 className="label-caps text-meta-slate mb-6">Noticias Relacionadas</h3><div className="space-y-6">{related.map((r,i)=>(<Reveal key={r.id} delay={i*80}><Link href={`/articulo/${r.slug}`} className="group block"><span className="label-caps text-meta-slate block mb-1">{categoryLabel(r.category)}</span><h4 className="font-bold leading-tight group-hover:text-editorial-red transition-colors">{r.title}</h4></Link></Reveal>))}</div></div>}
         <Sidebar />
       </div>
     </main>
